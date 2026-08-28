@@ -1,3 +1,5 @@
+import {cart} from '../data/cart.js';
+
 let productsHtml = document.querySelector('.products-grid');
 products.forEach((product) => {
   productsHtml.innerHTML += `
@@ -94,7 +96,6 @@ document.querySelectorAll('.js-add-to-cart-button')
           clearTimeout(timeoutId);
           addedToCartElement.classList.add("modified-added-to-cart"); 
         })
-        console.log(cart);
     })
 
   })
