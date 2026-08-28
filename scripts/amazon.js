@@ -40,7 +40,7 @@ products.forEach((product) => {
 
           <div class="product-spacer"></div>
 
-          <div class="added-to-cart">
+          <div class="added-to-cart js-added-to-cart-${product.id}">
             <img src="images/icons/checkmark.png">
             Added
           </div>
@@ -56,9 +56,10 @@ products.forEach((product) => {
 document.querySelectorAll('.js-add-to-cart-button')
   .forEach((button) => {
     button.addEventListener('click', () => {
-      const productId = button.dataset.productId;
+      //const productId = button.dataset.productId; [Destructuring shortcut used]
+      const {productId} = button.dataset;
       let quantityElement = document.querySelector(`.js-quantity-selector-${productId}`);
-      const productQuantity = Number(quantityElement.value) || 1;
+      const quantity = Number(quantityElement.value) || 1;
       let matchingItem;
       cart.forEach((item) => {
         if (item.productId===productId) {
@@ -67,22 +68,35 @@ document.querySelectorAll('.js-add-to-cart-button')
         
       })
       if (matchingItem) {
-           matchingItem.quantity+=productQuantity;
+           matchingItem.quantity+=quantity;
         }
-        else {
-          cart.push({
-          productId : productId,
-          quantity : productQuantity
-        })
-        }
-        
-        let cartQuantity = 0;
-        cart.forEach((item) => {
-          cartQuantity+=item.quantity;
-        })
-        document.querySelector('.js-cart-quantity').innerHTML=cartQuantity;
-    })
+      else {
+        cart.push({
+        //productId : productId, [Shorthand property used]
+        //quantity : quantity
+        productId,
+        quantity
+      })
+      }
       
+      let cartQuantity = 0;
+      cart.forEach((item) => {
+        cartQuantity+=item.quantity;
+      })
+      document.querySelector('.js-cart-quantity').innerHTML=cartQuantity;
+      let addedToCartElement = document.querySelector(`.js-added-to-cart-${productId}`);
+      addedToCartElement.classList.add("modified-added-to-cart");
+    
+      let timeoutId = setTimeout(() => {
+        addedToCartElement.classList.remove("modified-added-to-cart");
+      },2000);
+       button.addEventListener('click', ()=> {
+          clearTimeout(timeoutId);
+          addedToCartElement.classList.add("modified-added-to-cart"); 
+        })
+        console.log(cart);
+    })
+
   })
 
     

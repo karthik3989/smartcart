@@ -656,5 +656,96 @@ const products = [
       "apparel",
       "mens"
     ]
+  },
+  {
+    id: "ud7847e9-5323-323f-b7cf-57fde044a836",
+    image: "images/products/smartwatch-for-iPhone-android.jpg",
+    name: "Smartwatch for iPhone Android",
+    rating: {
+      stars: 4.5,
+      count: 2541
+    },
+    priceCents: 1500,
+    keywords: [
+      "smartwatches",
+      "watches",
+      "electronics",
+    ]
+  },
+   {
+    id: "pi7547e9-5323-323f-b7cf-57fde044a749",
+    image: "images/products/wireless-bluetooth-headphone.jpg",
+    name: "Wireless Earbuds, Bluetooth 5.4 Headphones",
+    rating: {
+      stars: 4.5,
+      count: 60290
+    },
+    priceCents: 2200,
+    keywords: [
+      "earbuds",
+      "bluetooth",
+      "headphones",
+      "wireless"
+    ]
+  },
+  {
+    id: "el3747e9-5323-323f-b7cf-57fde044a614",
+    image: "images/products/assistrust-sound-bar.jpg",
+    name: "Assistrust Sound Bar for Smart TV, Soundbar with Bluetooth/ARC/Opt/AUX Connect",
+    rating: {
+      stars: 4,
+      count: 7115
+    },
+    priceCents: 5000,
+    keywords: [
+      "soundbars",
+      "bluetooth",
+      "speaker"
+    ]
+  },
+   {
+    id: "od4647e9-5323-323f-b7cf-57fde044u845",
+    image: "images/products/hp-deskjet-2955-printer.jpg",
+    name: "HP DeskJet 2955 Wireless All-in-One Color Inkjet Printer",
+    rating: {
+      stars: 3.5,
+      count: 221
+    },
+    priceCents: 5500,
+    keywords: [
+      "printers",
+      "inkjet",
+      "color printers"
+    ]
+  },
+  {
+    id: "sd5347e9-5323-323f-b7cf-57fde044i374",
+    image: "images/products/akcisot-8-Inch-wall-clock.jpg",
+    name: "AKCISOT 8 Inch Wall Clock",
+    rating: {
+      stars: 4.5,
+      count: 9078
+    },
+    priceCents: 900,
+    keywords: [
+      "wallclocks",
+      "home decor",
+      "gifts"
+    ]
+  },
+  {
+    id: "dh0147e9-5323-323f-b7cf-57fde044c332",
+    image: "images/products/candle-warmer-lamp.jpg",
+    name: "Candle Warmer Lamp with Timer Dimmable",
+    rating: {
+      stars: 4.5,
+      count: 483
+    },
+    priceCents: 1500,
+    keywords: [
+      "lamps",
+      "nightlamps",
+      "gifts"
+    ]
   }
 ];
