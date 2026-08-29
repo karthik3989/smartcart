@@ -64,9 +64,9 @@ document.querySelectorAll('.js-add-to-cart-button')
       let quantityElement = document.querySelector(`.js-quantity-selector-${productId}`);
       const quantity = Number(quantityElement.value) || 1;
       let matchingItem;
-      cart.forEach((item) => {
-        if (item.productId===productId) {
-          matchingItem = item;
+      cart.forEach((cartItem) => {
+        if (cartItem.productId===productId) {
+          matchingItem = cartItem;
         }
         
       })
@@ -83,8 +83,8 @@ document.querySelectorAll('.js-add-to-cart-button')
       }
       
       let cartQuantity = 0;
-      cart.forEach((item) => {
-        cartQuantity+=item.quantity;
+      cart.forEach((cartItem) => {
+        cartQuantity+=cartItem.quantity;
       })
       document.querySelector('.js-cart-quantity').innerHTML=cartQuantity;
       let addedToCartElement = document.querySelector(`.js-added-to-cart-${productId}`);
