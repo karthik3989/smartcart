@@ -97,6 +97,7 @@ document.querySelectorAll('.js-add-to-cart-button')
           clearTimeout(timeoutId);
           addedToCartElement.classList.add("modified-added-to-cart"); 
         })
+        console.log(cart);
     })
 
   })
