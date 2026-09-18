@@ -1,6 +1,8 @@
 import {cart} from '../data/cart.js';
 import {products} from '../data/products.js';
 
+let cartQuantity = Number(localStorage.getItem('cartQuantity')) || 0;
+document.querySelector('.js-cart-quantity').innerHTML=cartQuantity;
 let productsHtml = document.querySelector('.products-grid');
 products.forEach((product) => {
   productsHtml.innerHTML += `
@@ -82,10 +84,13 @@ document.querySelectorAll('.js-add-to-cart-button')
       })
       }
       
+      
       let cartQuantity = 0;
       cart.forEach((cartItem) => {
         cartQuantity+=cartItem.quantity;
+        
       })
+      
       document.querySelector('.js-cart-quantity').innerHTML=cartQuantity;
       let addedToCartElement = document.querySelector(`.js-added-to-cart-${productId}`);
       addedToCartElement.classList.add("modified-added-to-cart");
@@ -98,8 +103,12 @@ document.querySelectorAll('.js-add-to-cart-button')
           addedToCartElement.classList.add("modified-added-to-cart"); 
         })
         console.log(cart);
+        localStorage.setItem('cart',JSON.stringify(cart));
+        localStorage.setItem('cartQuantity', cartQuantity);
+        
     })
-
+    
   })
+
 
     
