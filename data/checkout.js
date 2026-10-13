@@ -1,18 +1,18 @@
 import { products } from "./products.js";
-import { cart, removeItemsInCart } from "./cart.js";
+import { cart, removeItemsInCart, calculateCartQuantity } from "./cart.js";
 
 
 
 //adding items to cart
 addItemsInCart();
 
-makeDeleteInteractive();
+
 
 
 
 
 //make all delete buttons onclick interactive
-function makeDeleteInteractive () {
+function makeDeleteInteractive() {
 document.querySelectorAll('.js-delete-button')
   .forEach((button) => {
     button.addEventListener('click', ()=> {
@@ -20,13 +20,13 @@ document.querySelectorAll('.js-delete-button')
       removeItemsInCart(button.dataset.productId);
       addItemsInCart();
       makeDeleteInteractive();
-
+      updateCartQuantity();
       console.log(cart);
     })
   })
 }
 
-
+makeDeleteInteractive();
 
 
 
@@ -117,5 +117,19 @@ function addItemsInCart() {
   });
   localStorage.setItem('cart',JSON.stringify(cart));
 }
+
+
+
+function updateCartQuantity() {
+const cartQuantity=calculateCartQuantity();
+document.querySelector('.js-checkout-header-middle-section').innerHTML=`Checkout (<a class="return-to-home-link"
+            href="amazon.html">${cartQuantity}</a>)`;
+localStorage.setItem('cartQuantity', cartQuantity);
+console.log(cartQuantity);
+}
+
+updateCartQuantity();
+
+
 
 

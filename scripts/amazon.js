@@ -1,4 +1,4 @@
-import {cart} from '../data/cart.js';
+import {cart, calculateCartQuantity} from '../data/cart.js';
 import {products} from '../data/products.js';
 
 let cartQuantity = Number(localStorage.getItem('cartQuantity')) || 0;
@@ -85,11 +85,7 @@ document.querySelectorAll('.js-add-to-cart-button')
       }
       
       
-      let cartQuantity = 0;
-      cart.forEach((cartItem) => {
-        cartQuantity+=cartItem.quantity;
-        
-      })
+      cartQuantity= calculateCartQuantity();
       
       document.querySelector('.js-cart-quantity').innerHTML=cartQuantity;
       let addedToCartElement = document.querySelector(`.js-added-to-cart-${productId}`);
