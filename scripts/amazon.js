@@ -80,7 +80,8 @@ document.querySelectorAll('.js-add-to-cart-button')
         //productId : productId, [Shorthand property used]
         //quantity : quantity
         productId,
-        quantity
+        quantity,
+        deliveryId: "1"
       })
       }
       
@@ -105,6 +106,3 @@ document.querySelectorAll('.js-add-to-cart-button')
     })
     
   })
-
-
-    
