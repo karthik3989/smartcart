@@ -156,28 +156,41 @@ function makeEnterInteractive() {
 
 function deliveryOptionsHTML(product){
   let html='';
-deliveryOptions.forEach((deliveryOption)=>{
-  const today=dayjs();
-const deliveryDay=today.add(deliveryOption.deliveryDays,'day');
-const dateString=deliveryDay.format('dddd, MMMM D');
-const priceString=deliveryOption.priceCents===0?'FREE':`$${(deliveryOption.priceCents/100).toFixed(2)} -`;
-
-html+=
-`
-<div class="delivery-option">
-                    <input type="radio"
-                      class="delivery-option-input"
-                      name="delivery-option-${product.id}">
-                    <div>
-                      <div class="delivery-option-date">
-                        ${dateString}
-                      </div>
-                      <div class="delivery-option-price">
-                        ${priceString} Shipping
-                      </div>
-                    </div>
-                  </div>
-`
-});
-return html;
+  let matchingItem;
+  cart.forEach((cartItem)=>{
+    if(cartItem.productId===product.id) {
+      matchingItem=cartItem;
+    }
+  })
+  deliveryOptions.forEach((deliveryOption)=>{
+    const today=dayjs();
+    const deliveryDay=today.add(deliveryOption.deliveryDays,'day');
+    const dateString=deliveryDay.format('dddd, MMMM D');
+    const priceString=deliveryOption.priceCents===0?'FREE':`$${(deliveryOption.priceCents/100).toFixed(2)} -`;
+    function isChecked(){
+      if (matchingItem.deliveryId===deliveryOption.id) {
+        return 'checked';
+      }
+      else {
+        return '';
+      }
+    }
+    html+=
+    `
+    <div class="delivery-option">
+      <input type="radio" ${isChecked()}
+        class="delivery-option-input"
+        name="delivery-option-${product.id}">
+      <div>
+        <div class="delivery-option-date">
+          ${dateString}
+        </div>
+        <div class="delivery-option-price">
+          ${priceString} Shipping
+        </div>
+      </div>
+    </div>
+    `
+  });
+  return html;
 }
