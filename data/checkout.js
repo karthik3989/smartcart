@@ -1,5 +1,5 @@
 import { products } from "./products.js";
-import { cart, removeItemsInCart, calculateCartQuantity } from "./cart.js";
+import { cart, removeItemsInCart, calculateCartQuantity, saveToStorage, updateDeliveryOption } from "./cart.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 import {deliveryOptions} from "../data/deliveryOption.js";
 
@@ -33,9 +33,17 @@ function addItemsInCart() {
   cart.forEach((cartItem) => {
     products.forEach((product) => {
       if (cartItem.productId===product.id) {
+        deliveryOptions.forEach((deliveryOption)=>{
+          if (deliveryOption.id===cartItem.deliveryId) {
+            let selectedOption=deliveryOption;
+            const today=dayjs();
+            const deliveryDay=today.add(selectedOption.deliveryDays,'day');
+            const dateString=deliveryDay.format('dddd, MMMM D');
+
+        
       checkoutHtmlElement.innerHTML += `<div class="cart-item-container js-cart-item-container-${product.id}">
               <div class="delivery-date">
-                Delivery date: Tuesday, June 21
+                Delivery date: ${dateString}
               </div>
 
               <div class="cart-item-details-grid">
@@ -73,6 +81,8 @@ function addItemsInCart() {
                 </div>
               </div>
             </div>`
+            }
+        })
     }
     })
   });
@@ -177,7 +187,7 @@ function deliveryOptionsHTML(product){
     }
     html+=
     `
-    <div class="delivery-option">
+    <div class="delivery-option js-delivery-option" data-product-id="${product.id}" data-delivery-option-id="${deliveryOption.id}">
       <input type="radio" ${isChecked()}
         class="delivery-option-input"
         name="delivery-option-${product.id}">
@@ -193,4 +203,16 @@ function deliveryOptionsHTML(product){
     `
   });
   return html;
+}
+
+document.querySelectorAll('.js-delivery-option')
+  .forEach((element)=>{
+    element.addEventListener('click',()=>{
+      const {productId, deliveryOptionId} = element.dataset;
+      updateDeliveryOption(productId,deliveryOptionId);
+      })
+  })
+  
+function renderDeliveryOption(){
+  
 }
