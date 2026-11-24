@@ -2,11 +2,14 @@ import { products } from "./products.js";
 import { cart, removeItemsInCart, calculateCartQuantity, saveToStorage, updateDeliveryOption } from "./cart.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 import {deliveryOptions} from "../data/deliveryOption.js";
-import {itemsCost, shippingCost} from "./orderSummary.js"
+import {renderOrderSummary} from "./orderSummary.js"
 
 
 
 export const cartQuantity=calculateCartQuantity();
+
+
+
 function renderDeliveryOption(){
   //adding items to cart
   addItemsToCart();
@@ -216,6 +219,7 @@ function renderDeliveryOption(){
         const {productId, deliveryOptionId} = element.dataset;
         updateDeliveryOption(productId,deliveryOptionId);
         renderDeliveryOption();
+        renderOrderSummary();
         })
     })
 }
@@ -223,42 +227,5 @@ function renderDeliveryOption(){
 renderDeliveryOption();
 renderOrderSummary();
 
-function renderOrderSummary() {
-  const totalBeforeTax=itemsCost+shippingCost;
-  const taxAmount=Math.round(totalBeforeTax*0.1);
-  const totalAmount=totalBeforeTax+taxAmount;
-  document.querySelector('.js-payment-summary').innerHTML=`
-    <div class="payment-summary-title">
-      Order Summary
-    </div>
 
-    <div class="payment-summary-row">
-      <div class="js-payment-summary-cart-items">Items (${cartQuantity}):</div>
-      <div class="payment-summary-money">$${(itemsCost/100).toFixed(2)}</div>
-    </div>
 
-    <div class="payment-summary-row">
-      <div>Shipping &amp; handling:</div>
-      <div class="payment-summary-money">$${(shippingCost/100).toFixed(2)}</div>
-    </div>
-
-    <div class="payment-summary-row subtotal-row">
-      <div>Total before tax:</div>
-      <div class="payment-summary-money">$${(totalBeforeTax/100).toFixed(2)}</div>
-    </div>
-
-    <div class="payment-summary-row">
-      <div>Estimated tax (10%):</div>
-      <div class="payment-summary-money">${(taxAmount/100).toFixed(2)}</div>
-    </div>
-
-    <div class="payment-summary-row total-row">
-      <div>Order total:</div>
-      <div class="payment-summary-money">$${(totalAmount/100).toFixed(2)}</div>
-    </div>
-
-    <button class="place-order-button button-primary">
-      Place your order
-    </button>
-  `
-}
