@@ -1,3 +1,4 @@
+import { formatCurrency } from "../utils/money.js";
 import { cart, calculateCartQuantity } from "./cart.js";
 import { products } from "./products.js";
 
@@ -35,27 +36,27 @@ export function renderOrderSummary() {
 
     <div class="payment-summary-row">
       <div class="js-payment-summary-cart-items">Items (${calculateCartQuantity()}):</div>
-      <div class="payment-summary-money">$${(itemsCost/100).toFixed(2)}</div>
+      <div class="payment-summary-money">$${formatCurrency(itemsCost)}</div>
     </div>
 
     <div class="payment-summary-row">
       <div>Shipping &amp; handling:</div>
-      <div class="payment-summary-money">$${(shippingCost/100).toFixed(2)}</div>
+      <div class="payment-summary-money">$${formatCurrency(shippingCost)}</div>
     </div>
 
     <div class="payment-summary-row subtotal-row">
       <div>Total before tax:</div>
-      <div class="payment-summary-money">$${(totalBeforeTax/100).toFixed(2)}</div>
+      <div class="payment-summary-money">$${formatCurrency(totalBeforeTax)}</div>
     </div>
 
     <div class="payment-summary-row">
       <div>Estimated tax (10%):</div>
-      <div class="payment-summary-money">${(taxAmount/100).toFixed(2)}</div>
+      <div class="payment-summary-money">${formatCurrency(taxAmount)}</div>
     </div>
 
     <div class="payment-summary-row total-row">
       <div>Order total:</div>
-      <div class="payment-summary-money">$${(totalAmount/100).toFixed(2)}</div>
+      <div class="payment-summary-money">$${formatCurrency(totalAmount)}</div>
     </div>
 
     <button class="place-order-button button-primary">

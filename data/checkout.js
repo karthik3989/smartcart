@@ -4,6 +4,7 @@ import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 import {deliveryOptions} from "../data/deliveryOption.js";
 import {renderOrderSummary} from "./orderSummary.js"
 import { renderCheckoutHeader } from "../scripts/checkoutHeader.js";
+import { formatCurrency } from "../utils/money.js";
 
 let cartQuantity = calculateCartQuantity();
 
@@ -39,7 +40,7 @@ function addItemsToCart(){
                 ${product.name}
               </div>
               <div class="product-price">
-                $${(product.priceCents/100).toFixed(2)}
+                $${formatCurrency(product.priceCents)}
               </div>
               <div class="product-quantity">
                 <span>
@@ -168,7 +169,7 @@ function deliveryOptionsHTML(product){
     const today=dayjs();
     const deliveryDay=today.add(deliveryOption.deliveryDays,'day');
     const dateString=deliveryDay.format('dddd, MMMM D');
-    const priceString=deliveryOption.priceCents===0?'FREE':`$${(deliveryOption.priceCents/100).toFixed(2)} -`;
+    const priceString=deliveryOption.priceCents===0?'FREE':`$${formatCurrency(deliveryOption.priceCents)} -`;
     function isChecked(){
       if (matchingItem.deliveryId===deliveryOption.id) {
         return 'checked';
