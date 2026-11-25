@@ -1,9 +1,5 @@
-
 import { cart, calculateCartQuantity } from "./cart.js";
 import { products } from "./products.js";
-
-
-
 
 let cartQuantity = calculateCartQuantity();
 export function renderOrderSummary() {
@@ -38,7 +34,7 @@ export function renderOrderSummary() {
     </div>
 
     <div class="payment-summary-row">
-      <div class="js-payment-summary-cart-items">Items (${cartQuantity}):</div>
+      <div class="js-payment-summary-cart-items">Items (${calculateCartQuantity()}):</div>
       <div class="payment-summary-money">$${(itemsCost/100).toFixed(2)}</div>
     </div>
 

@@ -3,6 +3,7 @@ import { cart, removeItemsInCart, saveToStorage, updateDeliveryOption, calculate
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 import {deliveryOptions} from "../data/deliveryOption.js";
 import {renderOrderSummary} from "./orderSummary.js"
+import { renderCheckoutHeader } from "../scripts/checkoutHeader.js";
 
 let cartQuantity = calculateCartQuantity();
 
@@ -70,11 +71,6 @@ function addItemsToCart(){
   });
 }
 
-function updateCheckoutQuantity() {
-document.querySelector('.js-checkout-header-middle-section').innerHTML=`Checkout (<a class="return-to-home-link"
-            href="amazon.html">${calculateCartQuantity()}</a>)`;
-}
-
 function makeDeleteInteractive() {
   document.querySelectorAll('.js-delete-button')
     .forEach((button) => {
@@ -85,10 +81,9 @@ function makeDeleteInteractive() {
         addItemsToCart();
         makeDeleteInteractive();
         makeUpdateInteractive();
-        updateCheckoutQuantity();
+        renderCheckoutHeader();
         renderOrderSummary();
         renderDeliveryOption();
-        console.log(cart);
       })
     })
 }
@@ -110,10 +105,11 @@ function makeSaveInteractive() {
           
       })
       addItemsToCart();
-      updateCheckoutQuantity();
+      renderCheckoutHeader();
       makeUpdateInteractive();
       renderOrderSummary();
       renderDeliveryOption();
+      saveToStorage();
     })
   })
 }
@@ -129,7 +125,6 @@ function makeUpdateInteractive() {
   })
   makeSaveInteractive();
   makeEnterInteractive();
-  saveToStorage();
   makeDeleteInteractive();
 }
 
@@ -151,10 +146,11 @@ function makeEnterInteractive() {
             
         })
         addItemsToCart();
-        updateCheckoutQuantity();
+        renderCheckoutHeader();
         makeUpdateInteractive();
         renderOrderSummary();
         renderDeliveryOption();
+        saveToStorage();
       }
     })
   })
@@ -207,7 +203,7 @@ function renderDeliveryOption() {
   addItemsToCart();
   makeDeleteInteractive();
   makeUpdateInteractive();
-  updateCheckoutQuantity();
+  renderCheckoutHeader();
   renderOrderSummary();
 
   document.querySelectorAll('.js-delivery-option')
