@@ -1,11 +1,11 @@
-import {cartQuantity} from "./checkout.js";
+
 import { cart, calculateCartQuantity } from "./cart.js";
 import { products } from "./products.js";
 
 
 
 
-
+let cartQuantity = calculateCartQuantity();
 export function renderOrderSummary() {
   let itemsCost=0;
   let shippingCost=0;

@@ -1,7 +1,7 @@
 import {cart, calculateCartQuantity} from '../data/cart.js';
 import {products} from '../data/products.js';
 
-let cartQuantity = Number(localStorage.getItem('cartQuantity')) || 0;
+let cartQuantity = calculateCartQuantity();
 document.querySelector('.js-cart-quantity').innerHTML=cartQuantity;
 let productsHtml = document.querySelector('.products-grid');
 products.forEach((product) => {
@@ -101,7 +101,6 @@ document.querySelectorAll('.js-add-to-cart-button')
         })
         console.log(cart);
         localStorage.setItem('cart',JSON.stringify(cart));
-        localStorage.setItem('cartQuantity', cartQuantity);
         
     })
     

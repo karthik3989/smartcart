@@ -1,3 +1,4 @@
+
 export let cart = JSON.parse(localStorage.getItem('cart')) || 
 [{
   productId: "54e0eccd-8f36-462b-b68a-8182611d9add",
@@ -28,6 +29,8 @@ export let cart = JSON.parse(localStorage.getItem('cart')) ||
   return cartQuantity;
  }
 
+ const cartQuantity = calculateCartQuantity();
+
  export function saveToStorage() {
   localStorage.setItem('cart',JSON.stringify(cart));
  }
@@ -42,3 +45,5 @@ export let cart = JSON.parse(localStorage.getItem('cart')) ||
     matchingItem.deliveryId=deliveryOptionId;
     saveToStorage();
  }
+
+ 
