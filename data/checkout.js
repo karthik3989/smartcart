@@ -8,7 +8,7 @@ import { formatCurrency } from "../utils/money.js";
 
 let cartQuantity = calculateCartQuantity();
 
-function addItemsToCart(){
+function renderCheckoutHtml(){
   let matchingItem;
   let checkoutHtmlElement = document.querySelector('.js-checkout-html');
   checkoutHtmlElement.innerHTML='';
@@ -79,7 +79,7 @@ function makeDeleteInteractive() {
         
         removeItemsInCart(button.dataset.productId);
         saveToStorage();
-        addItemsToCart();
+        renderCheckoutHtml();
         makeDeleteInteractive();
         makeUpdateInteractive();
         renderCheckoutHeader();
@@ -105,7 +105,7 @@ function makeSaveInteractive() {
         }
           
       })
-      addItemsToCart();
+      renderCheckoutHtml();
       renderCheckoutHeader();
       makeUpdateInteractive();
       renderOrderSummary();
@@ -146,7 +146,7 @@ function makeEnterInteractive() {
           }
             
         })
-        addItemsToCart();
+        renderCheckoutHtml();
         renderCheckoutHeader();
         makeUpdateInteractive();
         renderOrderSummary();
@@ -201,7 +201,7 @@ function deliveryOptionsHTML(product){
 
 
 function renderDeliveryOption() {
-  addItemsToCart();
+  renderCheckoutHtml();
   makeDeleteInteractive();
   makeUpdateInteractive();
   renderCheckoutHeader();

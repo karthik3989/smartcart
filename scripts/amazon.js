@@ -1,4 +1,4 @@
-import {cart, calculateCartQuantity} from '../data/cart.js';
+import {cart, calculateCartQuantity, addToCart} from '../data/cart.js';
 import {products} from '../data/products.js';
 import { formatCurrency } from '../utils/money.js';
 
@@ -66,25 +66,7 @@ document.querySelectorAll('.js-add-to-cart-button')
       const {productId} = button.dataset;
       let quantityElement = document.querySelector(`.js-quantity-selector-${productId}`);
       const quantity = Number(quantityElement.value) || 1;
-      let matchingItem;
-      cart.forEach((cartItem) => {
-        if (cartItem.productId===productId) {
-          matchingItem = cartItem;
-        }
-        
-      })
-      if (matchingItem) {
-           matchingItem.quantity+=quantity;
-        }
-      else {
-        cart.push({
-        //productId : productId, [Shorthand property used]
-        //quantity : quantity
-        productId,
-        quantity,
-        deliveryId: "1"
-      })
-      }
+      addToCart(productId,quantity);
       
       
       cartQuantity= calculateCartQuantity();
