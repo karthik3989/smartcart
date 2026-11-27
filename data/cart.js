@@ -1,5 +1,8 @@
 
-export let cart = JSON.parse(localStorage.getItem('cart')) || 
+export let cart;
+
+export function loadFromStorage() {
+  cart = JSON.parse(localStorage.getItem('cart')) || 
 [{
   productId: "54e0eccd-8f36-462b-b68a-8182611d9add",
   quantity: 2,
@@ -10,6 +13,9 @@ export let cart = JSON.parse(localStorage.getItem('cart')) ||
   quantity: 3,
   deliveryId: "2"
 }];
+}
+
+loadFromStorage();
 
 export function addToCart(productId,quantity){
   let matchingItem;
@@ -23,6 +29,9 @@ export function addToCart(productId,quantity){
         matchingItem.quantity+=quantity;
     }
   else {
+    if (!quantity) {
+    quantity=1;
+    }
     cart.push({
     //productId : productId, [Shorthand property used]
     //quantity : quantity
@@ -31,6 +40,7 @@ export function addToCart(productId,quantity){
     deliveryId: "1"
   })
   }
+  saveToStorage();
 }
 
 export function removeItemsInCart(productId) {
