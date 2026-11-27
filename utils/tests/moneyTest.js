@@ -1,6 +1,6 @@
 import { formatCurrency } from "../money.js";
 console.log('Test suite: Format currency');
-console.log('converts dollar to cents');
+console.log('converts cents to dollars');
 if (formatCurrency(2092)==="20.92") {
   console.log('passed');
 }
