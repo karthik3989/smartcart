@@ -8,7 +8,7 @@ import { formatCurrency } from "../utils/money.js";
 
 let cartQuantity = calculateCartQuantity();
 
-function renderCheckoutHtml(){
+export function renderCheckoutItems(){
   let matchingItem;
   let checkoutHtmlElement = document.querySelector('.js-checkout-html');
   checkoutHtmlElement.innerHTML='';
@@ -26,7 +26,7 @@ function renderCheckoutHtml(){
           const today=dayjs();
           const deliveryDay=today.add(deliveryOption.deliveryDays,'day');
           const dateString=deliveryDay.format('dddd, MMMM D');
-        checkoutHtmlElement.innerHTML += `<div class="cart-item-container js-cart-item-container-${product.id}">
+        checkoutHtmlElement.innerHTML += `<div class="cart-item-container js-cart-item-container js-cart-item-container-${product.id}">
           <div class="delivery-date">
             Delivery date: ${dateString}
           </div>
@@ -42,7 +42,7 @@ function renderCheckoutHtml(){
               <div class="product-price">
                 $${formatCurrency(product.priceCents)}
               </div>
-              <div class="product-quantity">
+              <div class="product-quantity js-product-quantity-${product.id}">
                 <span>
                   Quantity: <span class="quantity-label js-quantity-${product.id}">${cartItem.quantity}</span>
                 </span>
@@ -51,7 +51,7 @@ function renderCheckoutHtml(){
                 </span>
                 <input class="quantity-input js-quantity-input js-quantity-input-${product.id}" data-product-id=${product.id}>
                 <span class="save-quantity-link link-primary js-save-button" data-product-id=${product.id}>Save</span>
-                <span class="delete-quantity-link link-primary js-delete-button" data-product-id=${product.id}>
+                <span class="delete-quantity-link link-primary js-delete-button js-delete-link-${product.id}" data-product-id=${product.id}>
                   Delete
                 </span>
               </div>
@@ -79,7 +79,7 @@ function makeDeleteInteractive() {
         
         removeItemsInCart(button.dataset.productId);
         saveToStorage();
-        renderCheckoutHtml();
+        renderCheckoutItems();
         makeDeleteInteractive();
         makeUpdateInteractive();
         renderCheckoutHeader();
@@ -105,7 +105,7 @@ function makeSaveInteractive() {
         }
           
       })
-      renderCheckoutHtml();
+      renderCheckoutItems();
       renderCheckoutHeader();
       makeUpdateInteractive();
       renderOrderSummary();
@@ -146,7 +146,7 @@ function makeEnterInteractive() {
           }
             
         })
-        renderCheckoutHtml();
+        renderCheckoutItems();
         renderCheckoutHeader();
         makeUpdateInteractive();
         renderOrderSummary();
@@ -200,9 +200,8 @@ function deliveryOptionsHTML(product){
 
 
 
-function renderDeliveryOption() {
-  renderCheckoutHtml();
-  makeDeleteInteractive();
+export function renderDeliveryOption() {
+  renderCheckoutItems();
   makeUpdateInteractive();
   renderCheckoutHeader();
   renderOrderSummary();

@@ -1,4 +1,4 @@
-import { formatCurrency } from "../utils/money.js";
+import { formatCurrency } from "../../utils/money.js";
 console.log('Test suite: Format currency');
 console.log('converts cents to dollars');
 if (formatCurrency(2092)==="20.92") {
