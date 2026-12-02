@@ -51,6 +51,7 @@ export function removeItemsInCart(productId) {
     }
   })
   cart=newCart;
+  saveToStorage();
 }
 
 export function calculateCartQuantity() {
@@ -70,12 +71,19 @@ export function saveToStorage() {
 export function updateDeliveryOption(productId,deliveryOptionId) {
   let matchingItem;
   cart.forEach((cartItem) => {
-    if (cartItem.productId===productId) {
-      matchingItem = cartItem;
+    if ((deliveryOptionId!=='1') && (deliveryOptionId!=='2') && (deliveryOptionId!=='3')) {
+      return;
     }
+    if (productId!==cartItem.productId) {
+      return;
+    }
+    else if (cartItem.productId===productId) {
+      matchingItem = cartItem;
+      matchingItem.deliveryId=deliveryOptionId;
+      saveToStorage();
+    }
+    
   })
-  matchingItem.deliveryId=deliveryOptionId;
-  saveToStorage();
 }
 
  
