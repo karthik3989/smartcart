@@ -1,0 +1,99 @@
+function Cart(localStorageKey){
+  const cart = {
+  cartItems:undefined,
+  loadFromStorage() {
+    this.cartItems = JSON.parse(localStorage.getItem(localStorageKey)) || 
+    [{
+      productId: "54e0eccd-8f36-462b-b68a-8182611d9add",
+      quantity: 2,
+      deliveryId: "1"
+    },
+    {
+      productId: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
+      quantity: 3,
+      deliveryId: "2"
+    }];
+  },
+
+  addToCart(productId,quantity){
+    let matchingItem;
+    this.cartItems.forEach((cartItem) => {
+      if (cartItem.productId===productId) {
+        matchingItem = cartItem;
+      }
+      
+    })
+    if (matchingItem) {
+          matchingItem.quantity+=quantity;
+      }
+    else {
+      if (!quantity) {
+      quantity=1;
+      }
+      this.cartItems.push({
+      //productId : productId, [Shorthand property used]
+      //quantity : quantity
+      productId,
+      quantity,
+      deliveryId: "1"
+    })
+    }
+    this.saveToStorage();
+  },
+
+  removeItemsInCart(productId) {
+    let newCart=[];
+    this.cartItems.forEach((cartItem)=>{
+      if (cartItem.productId!==productId) {
+        newCart.push(cartItem);
+      }
+    })
+    cart=newCart;
+    this.saveToStorage();
+  },
+
+  calculateCartQuantity() {
+    let cartQuantity=0;
+    this.cartItems.forEach((cartItem)=>{
+    cartQuantity+=cartItem.quantity;
+    })
+    return cartQuantity;
+  },
+
+  updateDeliveryOption(productId,deliveryOptionId) {
+    let matchingItem;
+    this.cartItems.forEach((cartItem) => {
+      if ((deliveryOptionId!=='1') && (deliveryOptionId!=='2') && (deliveryOptionId!=='3')) {
+        return;
+      }
+      if (productId!==cartItem.productId) {
+        return;
+      }
+      else if (cartItem.productId===productId) {
+        matchingItem = cartItem;
+        matchingItem.deliveryId=deliveryOptionId;
+        this.saveToStorage();
+      }
+      
+    })
+  },
+
+  saveToStorage() {
+    localStorage.setItem(localStorageKey,JSON.stringify(this.cartItems));
+  }
+  
+};
+return cart;
+}
+
+const cart=Cart('cart-oop');
+const businessCart=Cart('cart-business');
+
+cart.loadFromStorage();
+
+businessCart.loadFromStorage();
+
+
+console.log(cart);
+console.log(businessCart);
+

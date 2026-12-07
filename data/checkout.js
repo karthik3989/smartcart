@@ -5,6 +5,7 @@ import {deliveryOptions} from "../data/deliveryOption.js";
 import {renderOrderSummary} from "./orderSummary.js"
 import { renderCheckoutHeader } from "../scripts/checkoutHeader.js";
 import { formatCurrency } from "../utils/money.js";
+import "./cart-oop.js";
 
 let cartQuantity = calculateCartQuantity();
 

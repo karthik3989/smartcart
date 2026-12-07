@@ -62,7 +62,6 @@ export function calculateCartQuantity() {
   return cartQuantity;
 }
 
-const cartQuantity = calculateCartQuantity();
 
 export function saveToStorage() {
   localStorage.setItem('cart',JSON.stringify(cart));
