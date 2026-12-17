@@ -5,7 +5,7 @@ import {deliveryOptions} from "../data/deliveryOption.js";
 import {renderOrderSummary} from "./orderSummary.js"
 import { renderCheckoutHeader } from "../scripts/checkoutHeader.js";
 import { formatCurrency } from "../utils/money.js";
-import "./cart-class.js";
+//import "./cart-class.js";
 
 let cartQuantity = calculateCartQuantity();
 
@@ -41,7 +41,7 @@ export function renderCheckoutItems(){
                 ${product.name}
               </div>
               <div class="product-price js-product-price-${product.id}">
-                $${formatCurrency(product.priceCents)}
+                ${product.getPrice()}
               </div>
               <div class="product-quantity js-product-quantity-${product.id}">
                 <span>
