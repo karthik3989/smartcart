@@ -1,5 +1,5 @@
-import { products } from "./products.js";
-import { cart, removeItemsInCart, saveToStorage, updateDeliveryOption, calculateCartQuantity } from "./cart.js";
+import { products, loadProducts } from "./products.js";
+import { cart, removeItemsInCart, saveToStorage, updateDeliveryOption } from "./cart.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 import {deliveryOptions} from "../data/deliveryOption.js";
 import {renderOrderSummary} from "./orderSummary.js"
@@ -7,7 +7,9 @@ import { renderCheckoutHeader } from "../scripts/checkoutHeader.js";
 import { formatCurrency } from "../utils/money.js";
 //import "./cart-class.js";
 
-let cartQuantity = calculateCartQuantity();
+loadProducts(()=>{
+  renderDeliveryOption();
+});
 
 export function renderCheckoutItems(){
   let matchingItem;
@@ -217,4 +219,3 @@ export function renderDeliveryOption() {
   })
 }
 
-renderDeliveryOption();
