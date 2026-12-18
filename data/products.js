@@ -1,6 +1,6 @@
 import { formatCurrency } from "../utils/money.js";
 
-class Product {
+export class Product {
   id;
   image;
   name;
@@ -28,7 +28,7 @@ class Product {
   }
 }
 
-class Clothing extends Product{
+export class Clothing extends Product{
   sizeChartLink;
 
   constructor(productDetails){
@@ -43,7 +43,7 @@ class Clothing extends Product{
   }
 }
 
-class Appliance extends Product{
+export class Appliance extends Product{
   instructionsLink;
   warrantyLink;
 
@@ -832,4 +832,3 @@ export const products = [
   }
   return new Product(productDetails);
 });
-console.log(products);
