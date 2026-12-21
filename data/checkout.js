@@ -1,5 +1,5 @@
 import { products, loadProducts } from "./products.js";
-import { cart, removeItemsInCart, saveToStorage, updateDeliveryOption } from "./cart.js";
+import { cart, removeItemsInCart, saveToStorage, updateDeliveryOption, loadCart } from "./cart.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 import {deliveryOptions} from "../data/deliveryOption.js";
 import {renderOrderSummary} from "./orderSummary.js"
@@ -7,9 +7,44 @@ import { renderCheckoutHeader } from "../scripts/checkoutHeader.js";
 import { formatCurrency } from "../utils/money.js";
 //import "./cart-class.js";
 
+Promise.all([
+  new Promise((resolve)=>{
+    loadProducts(()=>{
+      resolve('value1');
+    });
+  }),
+  new Promise((resolve)=>{
+    loadCart(()=>{
+      resolve();
+    })
+  })
+]).then((values)=>{
+  console.log(values);
+  renderDeliveryOption();
+})
+
+/*
 loadProducts(()=>{
   renderDeliveryOption();
 });
+*/
+
+/*
+new Promise((resolve)=>{
+  loadProducts(()=>{
+    resolve();
+  });
+}).then(()=>{
+  return new Promise((resolve)=>{
+    loadCart(()=>{
+      resolve();
+    })
+  })
+}).then(()=>{
+  renderDeliveryOption();
+})
+*/
+
 
 export function renderCheckoutItems(){
   let matchingItem;
