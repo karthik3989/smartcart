@@ -1,4 +1,4 @@
-import { products, loadProducts } from "./products.js";
+import { products, loadProducts, loadProductsFetch } from "./products.js";
 import { cart, removeItemsInCart, saveToStorage, updateDeliveryOption, loadCart } from "./cart.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 import {deliveryOptions} from "../data/deliveryOption.js";
@@ -8,18 +8,14 @@ import { formatCurrency } from "../utils/money.js";
 //import "./cart-class.js";
 
 Promise.all([
-  new Promise((resolve)=>{
-    loadProducts(()=>{
-      resolve('value1');
-    });
-  }),
+  loadProductsFetch(),
   new Promise((resolve)=>{
     loadCart(()=>{
       resolve();
     })
   })
 ]).then((values)=>{
-  console.log(values);
+  //console.log(values);
   renderDeliveryOption();
 })
 

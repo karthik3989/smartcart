@@ -1,7 +1,7 @@
 import { renderCheckoutHeader } from "../../scripts/checkoutHeader.js";
 import { renderCheckoutItems, renderDeliveryOption } from "../../data/checkout.js";
 import {cart, loadFromStorage} from "../../data/cart.js";
-import { loadProducts, products } from "../../data/products.js";
+import { loadProducts, loadProductsFetch, products } from "../../data/products.js";
 import { formatCurrency } from "../../utils/money.js";
 import { renderOrderSummary } from "../../data/orderSummary.js";
 
@@ -19,9 +19,9 @@ describe ("test suite: renderCheckoutItems",()=>{
     })
     }
     beforeAll((done)=>{
-      loadProducts(()=>{
+      loadProductsFetch().then(()=>{
         done();
-      });
+      })
     })
   beforeEach(()=>{
     spyOn(localStorage,'setItem');
