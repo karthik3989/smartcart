@@ -7,6 +7,17 @@ import { renderCheckoutHeader } from "../scripts/checkoutHeader.js";
 import { formatCurrency } from "../utils/money.js";
 //import "./cart-class.js";
 
+async function loadPage(){
+  await loadProductsFetch();
+  await new Promise((resolve)=>{
+    loadCart(()=>{
+      resolve();
+    })
+  })
+  renderDeliveryOption();
+}
+loadPage();
+/*
 Promise.all([
   loadProductsFetch(),
   new Promise((resolve)=>{
@@ -18,6 +29,7 @@ Promise.all([
   //console.log(values);
   renderDeliveryOption();
 })
+*/
 
 /*
 loadProducts(()=>{
