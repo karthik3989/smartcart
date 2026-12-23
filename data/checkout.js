@@ -8,12 +8,22 @@ import { formatCurrency } from "../utils/money.js";
 //import "./cart-class.js";
 
 async function loadPage(){
-  await loadProductsFetch();
-  await new Promise((resolve)=>{
-    loadCart(()=>{
-      resolve();
+
+  try{
+    await loadProductsFetch();
+    await new Promise((resolve,reject)=>{
+      //throw 'error';
+      loadCart(()=>{
+        //reject('error');
+        resolve();
+      })
     })
-  })
+  }
+
+  catch(error){
+    console.log('Unexpected error.Please try again later');
+  }
+
   renderDeliveryOption();
 }
 loadPage();
