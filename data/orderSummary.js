@@ -1,5 +1,5 @@
 import { formatCurrency } from "../utils/money.js";
-import { cart, calculateCartQuantity } from "./cart.js";
+import { cart, calculateCartQuantity, saveToStorage, clearCart } from "./cart.js";
 import { products } from "./products.js";
 import { addOrder } from "./orders.js";
 
@@ -15,13 +15,13 @@ export function renderOrderSummary() {
       if (cartItem.productId===product.id) {
         matchingItem=cartItem;
         itemsCost+=matchingItem.quantity*product.priceCents;
-        if (matchingItem.deliveryId==="1") {
+        if (matchingItem.deliveryOptionId==="1") {
           shippingCost+=0;
         }
-        else if (matchingItem.deliveryId==="2") {
+        else if (matchingItem.deliveryOptionId==="2") {
           shippingCost+=499;
         }
-        else if (matchingItem.deliveryId==="3") {
+        else if (matchingItem.deliveryOptionId==="3") {
           shippingCost+=999;
         }
       }
@@ -84,7 +84,8 @@ export function renderOrderSummary() {
     catch(error) {
       console.log('Unexpected error.Please try again later');
     }
-    
+    clearCart();
+    saveToStorage();
     window.location.href='orders.html';
     
   });

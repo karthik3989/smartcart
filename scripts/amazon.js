@@ -67,6 +67,7 @@ function renderProductsGrid(){
 
   document.querySelectorAll('.js-add-to-cart-button')
     .forEach((button) => {
+      let timeoutId;
       button.addEventListener('click', () => {
         //const productId = button.dataset.productId; [Destructuring shortcut used]
         const {productId} = button.dataset;
@@ -80,14 +81,13 @@ function renderProductsGrid(){
         document.querySelector('.js-cart-quantity').innerHTML=cartQuantity;
         let addedToCartElement = document.querySelector(`.js-added-to-cart-${productId}`);
         addedToCartElement.classList.add("modified-added-to-cart");
+
+        clearTimeout(timeoutId);
       
-        let timeoutId = setTimeout(() => {
+        timeoutId = setTimeout(() => {
           addedToCartElement.classList.remove("modified-added-to-cart");
         },2000);
-        button.addEventListener('click', ()=> {
-            clearTimeout(timeoutId);
-            addedToCartElement.classList.add("modified-added-to-cart"); 
-          })
+        
           console.log(cart);
           localStorage.setItem('cart',JSON.stringify(cart));
           

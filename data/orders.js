@@ -1,8 +1,19 @@
 import { formatCurrency } from "../utils/money.js";
+import { calculateCartQuantity, addToCart } from "./cart.js";
 import { products, loadProductsFetch } from "./products.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 
 export const orders=JSON.parse(localStorage.getItem('orders')) || [];
+
+
+function showCartQuantity(){
+  let cartQuantity = calculateCartQuantity();
+  let cartQuantityElement=document.querySelector('.js-cart-quantity');
+  if (cartQuantityElement) {
+    cartQuantityElement.innerHTML=cartQuantity;
+  }
+}
+
 
 export function addOrder(order){
   orders.unshift(order);
@@ -25,7 +36,9 @@ async function loadPage(){
   catch(error){
     console.log('Unexpected error.Please try again later');
   }
+  showCartQuantity();
   renderOrders();
+  makeBuyAgainInteractive();
   
 }
 loadPage();
@@ -33,7 +46,9 @@ loadPage();
 function renderOrders(){
   
   let ordersGridHtmlElement=document.querySelector('.js-orders-grid');
-  ordersGridHtmlElement.innerHTML='';
+  if (ordersGridHtmlElement){
+    ordersGridHtmlElement.innerHTML='';
+  }
   orders.forEach((order)=>{
     let orderHtmlElement='';
     order.products.forEach((productItem)=>{
@@ -54,10 +69,14 @@ function renderOrders(){
               <div class="product-quantity">
                 Quantity: ${productItem.quantity}
               </div>
-              <button class="buy-again-button button-primary">
+              <button class="buy-again-button js-buy-again-${product.id} button-primary" data-product-id=${product.id} data-order-id=${order.id}>
                 <img class="buy-again-icon" src="images/icons/buy-again.png">
                 <span class="buy-again-message">Buy it again</span>
               </button>
+              <div class="added-to-cart js-added-to-cart-${product.id}">
+                <img src="images/icons/checkmark.png">
+                Added
+              </div>
             </div>
 
             <div class="product-actions">
@@ -71,8 +90,8 @@ function renderOrders(){
         }
       })
   })
-            
-    ordersGridHtmlElement.innerHTML+=`
+    if (ordersGridHtmlElement) {
+      ordersGridHtmlElement.innerHTML+=`
       <div class="order-container js-order-container-${order.id}">
               
         <div class="order-header">
@@ -99,28 +118,42 @@ function renderOrders(){
         </div>
       </div>
     `;
+    }        
+    
+  })
+}
+
+function makeBuyAgainInteractive(){
+  document.querySelectorAll('.buy-again-button')
+  .forEach((button)=>{
+    //let timeoutId;
+    button.addEventListener('click',()=>{
+      console.log(button.dataset.productId);
+  
+      //addToCart(`${button.dataset.productId}`,1);
+      orders.forEach((order)=>{
+        if (order.id==button.dataset.orderId) {
+          order.products.forEach((productItem)=>{
+          if (productItem.productId===button.dataset.productId) {
+            addToCart(button.dataset.productId, productItem.quantity);
+          }
+        })
+        }
+        
+      });
+      showCartQuantity();
+      let addedToCartElement = document.querySelector(`.js-order-container-${button.dataset.orderId} .js-added-to-cart-${button.dataset.productId}`);
+        addedToCartElement.classList.add("modified-added-to-cart");
+
+        //clearTimeout(timeoutId);
+      
+        /*timeoutId = setTimeout(() => {
+          addedToCartElement.classList.remove("modified-added-to-cart");
+        },2000);
+        */
+        window.location.href='checkout.html';
+    })
   })
 }
 
 
-
-/*
-const orderDate=orders[0].orderTime;
-const orderDateFormat=dayjs(orders[1].orderTime).format("MMMM D");
-const deliveryDate=dayjs(orders[1].orderTime).add(7,'day');
-const deliveryDateFormat=dayjs(deliveryDate).format("MMMM D")
-
-
-console.log(orders[0].id);
-console.log(orders[0].orderTime);
-console.log(dayjs("2026-12-23T12:14:54.157Z").format("MMMM D"));
-console.log(dayjs(orderDate).format("MMMM D"));
-console.log(dayjs(orders[1].orderDate).format("MMMM D"));
-console.log(formatCurrency(orders[0].totalCostCents));
-console.log(orders[0].products[0].estimatedDeliveryTime);
-console.log(orders[0].products[0].quantity);
-console.log(orders[1].id);
-console.log(orderDate);
-console.log(deliveryDate);
-console.log(deliveryDateFormat);
-*/

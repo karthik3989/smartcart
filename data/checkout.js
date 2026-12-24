@@ -75,7 +75,7 @@ export function renderCheckoutItems(){
         let deliveryOption;
         if (matchingItem) {
           deliveryOptions.forEach((option)=>{
-            if (matchingItem.deliveryId===option.id) {
+            if (matchingItem.deliveryOptionId==option.id) {
               deliveryOption=option;
             }
           })
@@ -227,7 +227,7 @@ function deliveryOptionsHTML(product){
     const dateString=deliveryDay.format('dddd, MMMM D');
     const priceString=deliveryOption.priceCents===0?'FREE':`$${formatCurrency(deliveryOption.priceCents)} -`;
     function isChecked(){
-      if (matchingItem.deliveryId===deliveryOption.id) {
+      if (matchingItem.deliveryOptionId===deliveryOption.id) {
         return 'checked';
       }
       else {

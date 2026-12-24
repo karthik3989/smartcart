@@ -30,12 +30,12 @@ describe ("test suite: renderCheckoutItems",()=>{
         {
         productId: productId1,
         quantity: 1,
-        deliveryId: "1"
+        deliveryOptionId: "1"
         },
         {
           productId: productId2,
           quantity: 2,
-          deliveryId: "1"
+          deliveryOptionId: "1"
         }
       ]);
     });
@@ -72,7 +72,7 @@ describe ("test suite: renderCheckoutItems",()=>{
     expect (document.querySelector(`.js-delivery-option-input-${productId1}-3`).checked).toEqual(true);
     expect (cart.length).toEqual(2);
     expect(cart[0].productId).toEqual("54e0eccd-8f36-462b-b68a-8182611d9add");
-    expect (cart[0].deliveryId).toEqual("3");
+    expect (cart[0].deliveryOptionId).toEqual("3");
     expect (document.querySelector('.js-payment-summary-money').innerHTML).toEqual('$77.97');
     expect (document.querySelector('.js-payment-summary-shipping').innerHTML).toEqual('$9.99');
   })

@@ -6,12 +6,12 @@ function Cart(localStorageKey){
     [{
       productId: "54e0eccd-8f36-462b-b68a-8182611d9add",
       quantity: 2,
-      deliveryId: "1"
+      deliveryOptionId: "1"
     },
     {
       productId: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
       quantity: 3,
-      deliveryId: "2"
+      deliveryOptionId: "2"
     }];
   },
 
@@ -35,7 +35,7 @@ function Cart(localStorageKey){
       //quantity : quantity
       productId,
       quantity,
-      deliveryId: "1"
+      deliveryOptionId: "1"
     })
     }
     this.saveToStorage();
@@ -71,7 +71,7 @@ function Cart(localStorageKey){
       }
       else if (cartItem.productId===productId) {
         matchingItem = cartItem;
-        matchingItem.deliveryId=deliveryOptionId;
+        matchingItem.deliveryOptionId=deliveryOptionId;
         this.saveToStorage();
       }
       
