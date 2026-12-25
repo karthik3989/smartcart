@@ -6,7 +6,7 @@ import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 export const orders=JSON.parse(localStorage.getItem('orders')) || [];
 
 
-function showCartQuantity(){
+export function showCartQuantity(){
   let cartQuantity = calculateCartQuantity();
   let cartQuantityElement=document.querySelector('.js-cart-quantity');
   if (cartQuantityElement) {
@@ -80,7 +80,7 @@ function renderOrders(){
             </div>
 
             <div class="product-actions">
-              <a href="tracking.html">
+              <a href="tracking.html?orderId=${order.id}&productId=${productItem.productId}">
                 <button class="track-package-button button-secondary">
                   Track package
                 </button>
